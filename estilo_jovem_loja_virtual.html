@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo Jovem | Moda, Beleza & Personalidade</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#A31325',
+                            vibrant: '#D92D43',
+                            soft: '#F7E9E5',
+                            cream: '#FFFDFB',
+                            dark: '#202020'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFDFB;
+            color: #202020;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-slide-in {
+            animation: slideInRight 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- Top Promotional Bar -->
+    <div id="top-promo-bar" class="bg-brand-red text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        ✨ Entrega rápida para todo o Estado de SP em até 4 dias • <span class="underline font-semibold">10% OFF no PIX</span> com o cupom <span class="bg-white/20 px-2 py-0.5 rounded font-bold">ESTILO10</span>
+    </div>
+
+    <!-- Main Header -->
+    <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-soft shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24 gap-4">
+                
+                <!-- Left: Mobile Menu & Desktop Search -->
+                <div class="flex items-center gap-3 flex-1">
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-brand-dark hover:bg-brand-soft transition" aria-label="Abrir Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <div class="hidden md:flex items-center bg-brand-soft/60 border border-brand-soft rounded-full px-4 py-2 w-full max-w-xs focus-within:border-brand-red focus-within:bg-white transition">
+                        <i data-lucide="search" class="w-4 h-4 text-brand-red mr-2 shrink-0"></i>
+                        <input type="text" id="desktop-search" oninput="handleSearch(this.value)" placeholder="Buscar vestidos, blusas, conjuntos..." class="bg-transparent text-sm w-full focus:outline-none text-brand-dark placeholder-gray-500">
+                    </div>
+                </div>
+
+                <!-- Center: Centered Brand Logo -->
+                <div class="text-center shrink-0">
+                    <a href="#inicio" onclick="resetCatalogView()" class="inline-block group">
+                        <h1 id="brand-logo-title" class="font-editorial text-2xl sm:text-4xl font-bold text-brand-red tracking-tight group-hover:text-brand-vibrant transition">
+                            Estilo Jovem
+                        </h1>
+                        <p id="brand-logo-subtitle" class="text-[9px] sm:text-[11px] font-semibold tracking-[0.25em] text-brand-dark/80 uppercase mt-0.5">
+                            MODA • BELEZA • PERSONALIDADE
+                        </p>
+                    </a>
+                </div>
+
+                <!-- Right: Account, Wishlist, Support, Admin & Cart -->
+                <div class="flex items-center justify-end gap-1.5 sm:gap-3 flex-1">
+                    <!-- Admin Button -->
+                    <button id="admin-nav-btn" onclick="openAdminModal()" class="hidden items-center gap-1.5 px-3 py-2 rounded-full bg-brand-dark text-white text-xs font-semibold hover:bg-brand-red transition shadow-sm" title="Painel Administrativo">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span class="hidden xl:inline">Admin</span>
+                    </button>
+
+                    <!-- Support Button -->
+                    <button onclick="openSupportModal()" class="p-2.5 rounded-full text-brand-dark hover:bg-brand-soft hover:text-brand-red transition" title="Suporte & Atendimento">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Account Button -->
+                    <button onclick="handleAccountClick()" class="flex items-center gap-1.5 p-2.5 rounded-full text-brand-dark hover:bg-brand-soft hover:text-brand-red transition" title="Minha Conta">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                        <span id="user-greeting" class="hidden xl:inline text-xs font-semibold max-w-[90px] truncate">Entrar</span>
+                    </button>
+
+                    <!-- Wishlist Button -->
+                    <button onclick="openAccountModal('wishlist')" class="relative p-2.5 rounded-full text-brand-dark hover:bg-brand-soft hover:text-brand-red transition" title="Favoritos">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="wishlist-badge" class="hidden absolute top-1 right-1 bg-brand-vibrant text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-brand-red hover:bg-brand-vibrant text-white px-3.5 sm:px-4 py-2.5 rounded-full transition shadow-md">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span id="cart-badge" class="text-xs sm:text-sm font-bold">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-3">
+                <div class="flex items-center bg-brand-soft/60 border border-brand-soft rounded-full px-4 py-2 w-full focus-within:border-brand-red focus-within:bg-white transition">
+                    <i data-lucide="search" class="w-4 h-4 text-brand-red mr-2 shrink-0"></i>
+                    <input type="text" id="mobile-search" oninput="handleSearch(this.value)" placeholder="O que você procura hoje?" class="bg-transparent text-sm w-full focus:outline-none text-brand-dark placeholder-gray-500">
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden lg:flex items-center justify-center gap-8 py-3 border-t border-brand-soft/70 text-xs font-semibold tracking-wider uppercase text-brand-dark">
+                <button onclick="filterByCategory('Todos')" class="nav-cat-btn text-brand-red border-b-2 border-brand-red pb-1 transition">Início & Vitrine</button>
+                <button onclick="filterByCategory('Vestidos')" class="nav-cat-btn hover:text-brand-red pb-1 transition">Vestidos</button>
+                <button onclick="filterByCategory('Blusas')" class="nav-cat-btn hover:text-brand-red pb-1 transition">Blusas</button>
+                <button onclick="filterByCategory('Calças')" class="nav-cat-btn hover:text-brand-red pb-1 transition">Calças</button>
+                <button onclick="filterByCategory('Saias')" class="nav-cat-btn hover:text-brand-red pb-1 transition">Saias</button>
+                <button onclick="filterByCategory('Conjuntos')" class="nav-cat-btn hover:text-brand-red pb-1 transition">Conjuntos</button>
+                <button onclick="filterByCategory('Acessórios')" class="nav-cat-btn hover:text-brand-red pb-1 transition">Acessórios</button>
+                <button onclick="filterSpecial('ofertas')" class="text-brand-vibrant hover:text-brand-red pb-1 flex items-center gap-1 transition">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ofertas
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-Out Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="relative bg-brand-cream w-72 max-w-[85vw] h-full p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-brand-soft">
+                    <div>
+                        <h2 class="font-editorial text-xl font-bold text-brand-red">Estilo Jovem</h2>
+                        <p class="text-[9px] tracking-widest uppercase text-gray-500">Moda Feminina</p>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-xl bg-brand-soft text-brand-dark">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="mt-6 space-y-2">
+                    <button onclick="filterByCategory('Todos'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sm hover:bg-brand-soft text-brand-red">Todas as Peças</button>
+                    <button onclick="filterByCategory('Vestidos'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-sm hover:bg-brand-soft">Vestidos</button>
+                    <button onclick="filterByCategory('Blusas'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-sm hover:bg-brand-soft">Blusas</button>
+                    <button onclick="filterByCategory('Calças'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-sm hover:bg-brand-soft">Calças</button>
+                    <button onclick="filterByCategory('Saias'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-sm hover:bg-brand-soft">Saias</button>
+                    <button onclick="filterByCategory('Conjuntos'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-sm hover:bg-brand-soft">Conjuntos</button>
+                    <button onclick="filterByCategory('Acessórios'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-sm hover:bg-brand-soft">Acessórios</button>
+                    <button onclick="filterSpecial('ofertas'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sm bg-brand-soft/60 text-brand-vibrant">✨ Ofertas Especiais</button>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-brand-soft space-y-3">
+                <button onclick="toggleMobileMenu(); handleAccountClick()" class="w-full py-3 rounded-xl bg-brand-red text-white text-sm font-semibold">Minha Conta / Entrar</button>
+                <button onclick="toggleMobileMenu(); openSupportModal()" class="w-full py-3 rounded-xl border border-brand-red text-brand-red text-sm font-semibold">Central de Atendimento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="inicio">
+        <!-- Hero Promotional Banner -->
+        <section class="relative bg-gradient-to-r from-brand-soft via-[#FBEAE6] to-brand-cream overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <span id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-brand-red text-xs font-bold uppercase tracking-widest shadow-xs">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Nova Coleção Outono / Inverno
+                        </span>
+                        <h2 id="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-dark leading-tight">
+                            Seu estilo, sua <span class="text-brand-red italic">personalidade.</span>
+                        </h2>
+                        <p id="hero-subtitle" class="text-sm sm:text-base text-brand-dark/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Vista sua melhor versão com cortes sofisticados, tecidos fluidos e detalhes marcantes pensados para mulheres autênticas.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#catalogo" onclick="filterByCategory('Todos')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-red hover:bg-brand-vibrant text-white font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transition text-center">
+                                Explorar Coleção
+                            </a>
+                            <a href="#catalogo" onclick="filterSpecial('novidades')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-brand-soft text-brand-dark border border-brand-red/20 font-semibold text-sm tracking-wide transition text-center">
+                                Ver Lançamentos
+                            </a>
+                        </div>
+                        <!-- Trust Badges -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-brand-red/10 text-left">
+                            <div class="flex items-center gap-2.5">
+                                <div class="p-2 rounded-xl bg-white text-brand-red shrink-0"><i data-lucide="truck" class="w-4 h-4"></i></div>
+                                <div>
+                                    <p class="text-xs font-bold text-brand-dark">Entrega SP</p>
+                                    <p class="text-[11px] text-gray-500">Em até 4 dias</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <div class="p-2 rounded-xl bg-white text-brand-red shrink-0"><i data-lucide="credit-card" class="w-4 h-4"></i></div>
+                                <div>
+                                    <p class="text-xs font-bold text-brand-dark">Pagamento Fácil</p>
+                                    <p class="text-[11px] text-gray-500">PIX, Crédito ou Débito</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <div class="p-2 rounded-xl bg-white text-brand-red shrink-0"><i data-lucide="refresh-cw" class="w-4 h-4"></i></div>
+                                <div>
+                                    <p class="text-xs font-bold text-brand-dark">1ª Troca Grátis</p>
+                                    <p class="text-[11px] text-gray-500">Em até 7 dias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Editorial Image Collage -->
+                    <div class="lg:col-span-6">
+                        <div class="relative max-w-lg mx-auto">
+                            <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-brand-soft">
+                                <img id="hero-main-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Editorial Estilo Jovem" onerror="this.src='https://placehold.co/800x1000/F7E9E5/A31325?text=Estilo+Jovem'" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Floating Look Card -->
+                            <div class="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-brand-soft absolute -bottom-5 -left-6 max-w-xs">
+                                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=200&q=80" alt="Vestido Destaque" onerror="this.src='https://placehold.co/100x100/A31325/FFFDFB?text=Look'" class="w-14 h-14 rounded-xl object-cover">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-vibrant">Mais Vendido</span>
+                                    <p class="text-xs font-bold text-brand-dark">Vestido Midi Carmim</p>
+                                    <p class="text-xs font-semibold text-brand-red mt-0.5">R$ 189,90</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="flex items-end justify-between mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Navegue por Estilo</span>
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-brand-dark mt-1">Categorias em Destaque</h3>
+                </div>
+                <button onclick="filterByCategory('Todos')" class="text-xs sm:text-sm font-semibold text-brand-red hover:underline flex items-center gap-1">
+                    Ver tudo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+                <button onclick="filterByCategory('Vestidos')" class="group text-center space-y-3">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-brand-soft border-2 border-transparent group-hover:border-brand-red transition shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80" alt="Vestidos" onerror="this.src='https://placehold.co/400x400/F7E9E5/A31325?text=Vestidos'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <p class="font-semibold text-sm text-brand-dark group-hover:text-brand-red transition">Vestidos</p>
+                </button>
+                <button onclick="filterByCategory('Blusas')" class="group text-center space-y-3">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-brand-soft border-2 border-transparent group-hover:border-brand-red transition shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=500&q=80" alt="Blusas" onerror="this.src='https://placehold.co/400x400/F7E9E5/A31325?text=Blusas'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <p class="font-semibold text-sm text-brand-dark group-hover:text-brand-red transition">Blusas</p>
+                </button>
+                <button onclick="filterByCategory('Calças')" class="group text-center space-y-3">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-brand-soft border-2 border-transparent group-hover:border-brand-red transition shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80" alt="Calças" onerror="this.src='https://placehold.co/400x400/F7E9E5/A31325?text=Calcas'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <p class="font-semibold text-sm text-brand-dark group-hover:text-brand-red transition">Calças</p>
+                </button>
+                <button onclick="filterByCategory('Saias')" class="group text-center space-y-3">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-brand-soft border-2 border-transparent group-hover:border-brand-red transition shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=500&q=80" alt="Saias" onerror="this.src='https://placehold.co/400x400/F7E9E5/A31325?text=Saias'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <p class="font-semibold text-sm text-brand-dark group-hover:text-brand-red transition">Saias</p>
+                </button>
+                <button onclick="filterByCategory('Conjuntos')" class="group text-center space-y-3">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-brand-soft border-2 border-transparent group-hover:border-brand-red transition shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=500&q=80" alt="Conjuntos" onerror="this.src='https://placehold.co/400x400/F7E9E5/A31325?text=Conjuntos'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <p class="font-semibold text-sm text-brand-dark group-hover:text-brand-red transition">Conjuntos</p>
+                </button>
+                <button onclick="filterByCategory('Acessórios')" class="group text-center space-y-3">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-brand-soft border-2 border-transparent group-hover:border-brand-red transition shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80" alt="Acessórios" onerror="this.src='https://placehold.co/400x400/F7E9E5/A31325?text=Acessorios'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <p class="font-semibold text-sm text-brand-dark group-hover:text-brand-red transition">Acessórios</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Catalog & Advanced Filters Section -->
+        <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 border border-brand-soft shadow-xs mb-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-brand-soft">
+                    <div>
+                        <span id="catalog-tag" class="text-xs font-bold uppercase tracking-widest text-brand-vibrant">Curadoria Exclusiva</span>
+                        <h3 id="catalog-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-brand-dark mt-1">Vitrine Estilo Jovem</h3>
+                    </div>
+                    <!-- Quick Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="filterSpecial('todos')" id="pill-todos" class="special-pill px-4 py-2 rounded-full text-xs font-semibold bg-brand-red text-white transition">Todos</button>
+                        <button onclick="filterSpecial('destaques')" id="pill-destaques" class="special-pill px-4 py-2 rounded-full text-xs font-semibold bg-brand-soft text-brand-dark hover:bg-brand-red hover:text-white transition">Destaques</button>
+                        <button onclick="filterSpecial('novidades')" id="pill-novidades" class="special-pill px-4 py-2 rounded-full text-xs font-semibold bg-brand-soft text-brand-dark hover:bg-brand-red hover:text-white transition">Lançamentos</button>
+                        <button onclick="filterSpecial('ofertas')" id="pill-ofertas" class="special-pill px-4 py-2 rounded-full text-xs font-semibold bg-brand-soft text-brand-dark hover:bg-brand-red hover:text-white transition">Ofertas %</button>
+                    </div>
+                </div>
+
+                <!-- Detailed Filters Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Categoria</label>
+                        <select id="filter-category" onchange="applyAllFilters()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-brand-cream focus:outline-none focus:border-brand-red">
+                            <option value="Todos">Todas as Categorias</option>
+                            <option value="Vestidos">Vestidos</option>
+                            <option value="Blusas">Blusas</option>
+                            <option value="Calças">Calças</option>
+                            <option value="Saias">Saias</option>
+                            <option value="Conjuntos">Conjuntos</option>
+                            <option value="Acessórios">Acessórios</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Tamanho</label>
+                        <select id="filter-size" onchange="applyAllFilters()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-brand-cream focus:outline-none focus:border-brand-red">
+                            <option value="Todos">Todos os Tamanhos</option>
+                            <option value="P">P</option>
+                            <option value="M">M</option>
+                            <option value="G">G</option>
+                            <option value="GG">GG</option>
+                            <option value="Único">Tamanho Único</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Faixa de Preço</label>
+                        <select id="filter-price" onchange="applyAllFilters()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-brand-cream focus:outline-none focus:border-brand-red">
+                            <option value="all">Qualquer Preço</option>
+                            <option value="0-100">Até R$ 100,00</option>
+                            <option value="100-180">R$ 100,00 a R$ 180,00</option>
+                            <option value="180-999">Acima de R$ 180,00</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Ordenar Por</label>
+                        <select id="filter-sort" onchange="applyAllFilters()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-brand-cream focus:outline-none focus:border-brand-red">
+                            <option value="featured">Mais Relevantes</option>
+                            <option value="price-asc">Menor Preço</option>
+                            <option value="price-desc">Maior Preço</option>
+                            <option value="newest">Lançamentos</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-catalog" class="hidden text-center py-16 bg-white rounded-3xl border border-brand-soft">
+                <div class="w-16 h-16 bg-brand-soft text-brand-red rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-editorial text-xl font-bold text-brand-dark">Nenhuma peça encontrada</h4>
+                <p class="text-sm text-gray-500 mt-1 mb-6">Tente ajustar os filtros ou buscar por outro termo.</p>
+                <button onclick="resetCatalogView()" class="px-6 py-3 rounded-full bg-brand-red text-white text-sm font-semibold">Limpar Filtros</button>
+            </div>
+        </section>
+
+        <!-- Mid-Page Promo Banner -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="rounded-3xl bg-brand-red text-white p-8 sm:p-12 relative overflow-hidden shadow-xl">
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-widest">Benefício Exclusivo</span>
+                    <h3 id="promo-banner-title" class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">
+                        Ganhe 10% de desconto na sua primeira compra com o cupom ESTILO10
+                    </h3>
+                    <p id="promo-banner-subtitle" class="text-sm sm:text-base text-white/90">
+                        Aplique o cupom diretamente na sua sacola de compras e aproveite peças selecionadas com entrega expressa para todo o Estado de SP.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="copyCouponCode()" class="px-6 py-3.5 rounded-full bg-white text-brand-red font-bold text-sm hover:bg-brand-soft transition flex items-center gap-2 shadow-md">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Copiar Cupom <span id="promo-coupon-label">ESTILO10</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hidden lg:block absolute -right-12 -bottom-12 w-80 h-80 rounded-full bg-brand-vibrant/40 blur-2xl"></div>
+            </div>
+        </section>
+
+        <!-- Social Proof / Customer Reviews (SP Cities) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Quem Veste Recomenda</span>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-brand-dark mt-1">O que nossas clientes dizem</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-brand-soft shadow-xs space-y-4">
+                    <div class="flex text-amber-400 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-brand-dark/80 italic">"Comprei o Vestido Midi Carmim e o caimento é simplesmente perfeito! Chegou super rápido aqui em SP e muito bem embalado."</p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-brand-soft">
+                        <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-red font-bold flex items-center justify-center text-sm">MC</div>
+                        <div>
+                            <p class="text-xs font-bold text-brand-dark">Mariana Costa</p>
+                            <p class="text-[11px] text-gray-500">São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-brand-soft shadow-xs space-y-4">
+                    <div class="flex text-amber-400 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-brand-dark/80 italic">"O Conjunto Alfaiataria Rose virou meu favorito para trabalhar e sair à noite. Tecido encorpado que não amassa fácil!"</p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-brand-soft">
+                        <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-red font-bold flex items-center justify-center text-sm">JL</div>
+                        <div>
+                            <p class="text-xs font-bold text-brand-dark">Juliana Lima</p>
+                            <p class="text-[11px] text-gray-500">Campinas, SP</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-brand-soft shadow-xs space-y-4">
+                    <div class="flex text-amber-400 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-brand-dark/80 italic">"Atendimento impecável pelo suporte e entrega antes do prazo de 4 dias. Com certeza vou comprar novamente!"</p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-brand-soft">
+                        <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-red font-bold flex items-center justify-center text-sm">BS</div>
+                        <div>
+                            <p class="text-xs font-bold text-brand-dark">Beatriz Souza</p>
+                            <p class="text-[11px] text-gray-500">Santo André, SP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="space-y-4">
+                    <h4 class="font-editorial text-2xl font-bold text-white">Estilo Jovem</h4>
+                    <p id="footer-about-text" class="text-xs text-gray-400 leading-relaxed">
+                        Moda, beleza e personalidade em cada detalhe. Peças selecionadas para realçar a autenticidade da mulher moderna.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a id="footer-ig-link" href="#inicio" onclick="openSocialOrToast('instagram')" class="p-2.5 rounded-full bg-white/10 hover:bg-brand-red transition" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a id="footer-wa-link" href="#inicio" onclick="openSocialOrToast('whatsapp')" class="p-2.5 rounded-full bg-white/10 hover:bg-brand-red transition" aria-label="WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-brand-soft mb-4">Categorias</h5>
+                    <ul class="space-y-2.5 text-xs text-gray-400">
+                        <li><button onclick="filterByCategory('Vestidos')" class="hover:text-white transition">Vestidos</button></li>
+                        <li><button onclick="filterByCategory('Blusas')" class="hover:text-white transition">Blusas & Camisas</button></li>
+                        <li><button onclick="filterByCategory('Calças')" class="hover:text-white transition">Calças Alfaiataria</button></li>
+                        <li><button onclick="filterByCategory('Saias')" class="hover:text-white transition">Saias</button></li>
+                        <li><button onclick="filterByCategory('Conjuntos')" class="hover:text-white transition">Conjuntos</button></li>
+                        <li><button onclick="filterByCategory('Acessórios')" class="hover:text-white transition">Acessórios</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-brand-soft mb-4">Atendimento</h5>
+                    <ul class="space-y-2.5 text-xs text-gray-400">
+                        <li><button onclick="openSupportModal('faq')" class="hover:text-white transition">Perguntas Frequentes (FAQ)</button></li>
+                        <li><button onclick="openSupportModal('troca')" class="hover:text-white transition">Política de Trocas e Devoluções</button></li>
+                        <li><button onclick="openSupportModal('contato')" class="hover:text-white transition">Fale Conosco</button></li>
+                        <li><button onclick="openAccountModal('orders')" class="hover:text-white transition">Rastrear Meu Pedido</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-brand-soft mb-4">Pagamento & Segurança</h5>
+                    <p class="text-xs text-gray-400 mb-4">Ambiente 100% criptografado e seguro para suas compras.</p>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10">PIX (10% OFF)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10">Cartão de Crédito</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10">Cartão de Débito</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 Estilo Jovem • Todos os direitos reservados.</p>
+                <p>Entregas exclusivas para o Estado de São Paulo em até 4 dias.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp / Support Button -->
+    <button onclick="openSupportModal('contato')" class="fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3.5 rounded-full shadow-xl transition transform hover:scale-105" title="Atendimento Rápido">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline text-xs font-bold">Atendimento</span>
+    </button>
+
+    <!-- =====================================================================
+         MODAL: PRODUCT DETAILS
+    ====================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeProductModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-brand-cream w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden animate-fade-in">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/90 text-brand-dark hover:bg-brand-red hover:text-white transition shadow-md">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div id="product-modal-content" class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         DRAWER: SHOPPING CART
+    ====================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-brand-cream shadow-2xl flex flex-col animate-slide-in">
+            <div class="p-6 bg-white border-b border-brand-soft flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-red"></i>
+                    <h3 class="font-editorial text-xl font-bold text-brand-dark">Sua Sacola</h3>
+                </div>
+                <button onclick="closeCartDrawer()" class="p-2 rounded-xl hover:bg-brand-soft text-brand-dark">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Cart Summary & Shipping -->
+            <div id="cart-footer" class="p-6 bg-white border-t border-brand-soft space-y-4">
+                <!-- Shipping Calculator -->
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Calcular Frete (Estado de SP • Até 4 dias)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="cart-cep" maxlength="9" placeholder="00000-000" class="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                        <button onclick="calculateCartShipping()" class="px-4 py-2 rounded-xl bg-brand-soft text-brand-red font-semibold text-xs hover:bg-brand-red hover:text-white transition">Calcular</button>
+                    </div>
+                    <p id="shipping-result" class="text-xs text-emerald-700 font-medium mt-1.5 hidden"></p>
+                </div>
+
+                <!-- Coupon Input -->
+                <div>
+                    <div class="flex gap-2">
+                        <input type="text" id="cart-coupon" placeholder="Cupom de desconto (ex: ESTILO10)" class="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 text-sm uppercase focus:outline-none focus:border-brand-red">
+                        <button onclick="applyCartCoupon()" class="px-4 py-2 rounded-xl bg-brand-dark text-white font-semibold text-xs hover:bg-brand-red transition">Aplicar</button>
+                    </div>
+                </div>
+
+                <!-- Totals -->
+                <div class="space-y-1.5 pt-2 border-t border-brand-soft text-sm">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>Frete (SP)</span>
+                        <span id="cart-shipping-val">A calcular</span>
+                    </div>
+                    <div id="cart-discount-row" class="hidden flex justify-between text-emerald-600 font-medium">
+                        <span>Desconto</span>
+                        <span id="cart-discount-val">- R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-brand-dark pt-2 border-t border-brand-soft">
+                        <span>Total</span>
+                        <span id="cart-total" class="text-brand-red">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button onclick="openCheckoutModal()" class="w-full py-4 rounded-full bg-brand-red hover:bg-brand-vibrant text-white font-bold text-sm shadow-lg transition">
+                    Finalizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: CHECKOUT (PIX, CREDIT CARD & DEBIT CARD + FULL SP ADDRESS)
+    ====================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-brand-cream w-full max-w-2xl rounded-3xl shadow-2xl p-6 sm:p-8 animate-fade-in">
+                <div class="flex items-center justify-between pb-4 border-b border-brand-soft">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red">Checkout Seguro</span>
+                        <h3 class="font-editorial text-2xl font-bold text-brand-dark">Finalizar Pedido</h3>
+                    </div>
+                    <button onclick="closeCheckoutModal()" class="p-2 rounded-full bg-brand-soft text-brand-dark">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Checkout Form Step -->
+                <form id="checkout-form" onsubmit="confirmOrder(event)" class="mt-6 space-y-5 max-h-[75vh] overflow-y-auto pr-1">
+                    <!-- Customer Info -->
+                    <div class="bg-white p-4 rounded-2xl border border-brand-soft space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-red">1. Dados Pessoais</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Nome Completo *</label>
+                                <input type="text" id="chk-name" required placeholder="Seu nome completo" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Celular / WhatsApp *</label>
+                                <input type="tel" id="chk-phone" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">E-mail *</label>
+                            <input type="email" id="chk-email" required placeholder="seu@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                        </div>
+                    </div>
+
+                    <!-- Detailed Delivery Address (SP) -->
+                    <div class="bg-white p-4 rounded-2xl border border-brand-soft space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-red">2. Endereço de Entrega (Estado de SP)</h4>
+                            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Entrega em até 4 dias</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">CEP (SP) *</label>
+                                <input type="text" id="chk-cep" maxlength="9" required placeholder="00000-000" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Rua / Avenida *</label>
+                                <input type="text" id="chk-street" required placeholder="Nome da rua ou avenida" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Número *</label>
+                                <input type="text" id="chk-number" required placeholder="Nº" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Complemento</label>
+                                <input type="text" id="chk-complement" placeholder="Apto, bloco, referência (opcional)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Bairro *</label>
+                                <input type="text" id="chk-neighborhood" required placeholder="Bairro" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Cidade (SP) *</label>
+                                <input type="text" id="chk-city" required placeholder="Ex: São Paulo" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Estado *</label>
+                                <input type="text" id="chk-state" value="SP" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-brand-soft/40 font-bold text-brand-dark">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Payment Methods (PIX, Credit Card & Debit Card) -->
+                    <div class="bg-white p-4 rounded-2xl border border-brand-soft space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-red">3. Forma de Pagamento</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="pix" checked onchange="togglePaymentFields()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-brand-red peer-checked:bg-brand-soft/40 transition text-center h-full flex flex-col justify-center">
+                                    <p class="text-sm font-bold text-brand-dark">PIX</p>
+                                    <p class="text-[11px] font-semibold text-emerald-600">10% OFF • Aprovação imediata</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="credit" onchange="togglePaymentFields()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-brand-red peer-checked:bg-brand-soft/40 transition text-center h-full flex flex-col justify-center">
+                                    <p class="text-sm font-bold text-brand-dark">Cartão de Crédito</p>
+                                    <p class="text-[11px] text-gray-500">Em até 6x sem juros</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="debit" onchange="togglePaymentFields()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-brand-red peer-checked:bg-brand-soft/40 transition text-center h-full flex flex-col justify-center">
+                                    <p class="text-sm font-bold text-brand-dark">Cartão de Débito</p>
+                                    <p class="text-[11px] text-gray-500">À vista • Débito online</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- PIX Note -->
+                        <div id="pix-payment-info" class="p-3.5 rounded-xl bg-brand-soft/50 border border-brand-soft text-xs text-brand-dark space-y-1">
+                            <p class="font-semibold text-brand-red flex items-center gap-1.5">
+                                <i data-lucide="qr-code" class="w-4 h-4"></i> Pagamento instantâneo via PIX com 10% de desconto!
+                            </p>
+                            <p class="text-gray-600">O código PIX Copia e Cola será exibido logo após você confirmar o pedido.</p>
+                        </div>
+
+                        <!-- Full Credit / Debit Card Fields -->
+                        <div id="card-payment-fields" class="hidden space-y-3 pt-2 border-t border-brand-soft">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Número do Cartão *</label>
+                                <input type="text" id="card-number" maxlength="19" placeholder="0000 0000 0000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Nome Impresso no Cartão *</label>
+                                <input type="text" id="card-holder" placeholder="Como está escrito no cartão" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm uppercase focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-1">Validade *</label>
+                                    <input type="text" id="card-expiry" maxlength="5" placeholder="MM/AA" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-1">CVV *</label>
+                                    <input type="text" id="card-cvv" maxlength="4" placeholder="123" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-1">CPF do Titular *</label>
+                                    <input type="text" id="card-cpf" maxlength="14" placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                            </div>
+                            <div id="card-installments-wrapper">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Parcelamento</label>
+                                <select id="card-installments" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-brand-red">
+                                    <option value="1">1x sem juros</option>
+                                    <option value="2">2x sem juros</option>
+                                    <option value="3">3x sem juros</option>
+                                    <option value="4">4x sem juros</option>
+                                    <option value="5">5x sem juros</option>
+                                    <option value="6">6x sem juros</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <div>
+                            <span class="text-xs text-gray-500 block">Total a Pagar</span>
+                            <span id="checkout-final-total" class="text-xl font-bold text-brand-red">R$ 0,00</span>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-red hover:bg-brand-vibrant text-white font-bold text-sm shadow-lg transition">
+                            Confirmar Pedido
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Order Confirmation Screen -->
+                <div id="checkout-success" class="hidden py-6 text-center space-y-5">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                    </div>
+                    <div>
+                        <span id="order-number-badge" class="text-xs font-bold uppercase tracking-widest text-brand-red bg-brand-soft px-3 py-1 rounded-full">Pedido #EJ-0000</span>
+                        <h4 class="font-editorial text-2xl sm:text-3xl font-bold text-brand-dark mt-3">Pedido Confirmado com Sucesso!</h4>
+                        <p class="text-sm text-gray-600 mt-2 max-w-md mx-auto">
+                            Obrigada por escolher a <strong>Estilo Jovem</strong>! Sua entrega será realizada em <strong>até 4 dias após a compra</strong> no endereço informado em SP.
+                        </p>
+                    </div>
+
+                    <!-- PIX Code Box -->
+                    <div id="confirmed-pix-box" class="hidden max-w-md mx-auto bg-white p-5 rounded-2xl border-2 border-brand-red/30 text-left space-y-3">
+                        <p id="confirmed-payment-box-title" class="text-xs font-bold uppercase tracking-wider text-brand-red flex items-center gap-1.5">
+                            <i data-lucide="qr-code" class="w-4 h-4"></i> Código PIX Copia e Cola
+                        </p>
+                        <div class="flex items-center gap-2 bg-brand-soft/60 p-3 rounded-xl border border-brand-soft">
+                            <code id="confirmed-pix-key" class="text-xs sm:text-sm font-bold text-brand-dark flex-1 break-all">00020126580014BR.GOV.BCB.PIX0136estilo-jovem-loja-pagamento5204000053039865802BR5913ESTILO JOVEM6009SAO PAULO62070503***6304E2B1</code>
+                            <button type="button" onclick="copyConfirmedPixKey()" class="px-3.5 py-2 rounded-xl bg-brand-red text-white text-xs font-bold hover:bg-brand-vibrant transition shrink-0">
+                                Copiar
+                            </button>
+                        </div>
+                        <p id="confirmed-payment-box-note" class="text-[11px] text-gray-500">Assim que o pagamento for identificado, preparamos o envio do seu pedido.</p>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="closeCheckoutModal()" class="px-8 py-3.5 rounded-full bg-brand-dark text-white text-sm font-semibold hover:bg-brand-red transition">
+                            Continuar Navegando
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: AUTH (LOGIN & REGISTER WITH PASSWORD VISIBILITY TOGGLE)
+    ====================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeAuthModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-brand-cream w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 animate-fade-in">
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-2 rounded-full bg-brand-soft text-brand-dark">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="text-center mb-6">
+                    <h3 class="font-editorial text-2xl font-bold text-brand-red">Estilo Jovem</h3>
+                    <p class="text-xs text-gray-500 mt-1">Acesse sua conta ou cadastre-se</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="grid grid-cols-2 gap-2 p-1 bg-brand-soft rounded-2xl mb-6">
+                    <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-white text-brand-red shadow-xs transition">Entrar</button>
+                    <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-xs font-bold text-gray-600 transition">Criar Conta</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">E-mail</label>
+                        <input type="email" id="login-email" required placeholder="seu@email.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Senha</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 pr-11 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            <button type="button" onclick="togglePasswordVisibility('login-password', this)" aria-label="Mostrar ou ocultar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-red transition p-1">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-red text-white font-semibold text-sm hover:bg-brand-vibrant transition shadow-md">
+                        Entrar
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Nome Completo</label>
+                        <input type="text" id="reg-name" required placeholder="Seu nome" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">E-mail</label>
+                        <input type="email" id="reg-email" required placeholder="seu@email.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Senha</label>
+                        <div class="relative">
+                            <input type="password" id="reg-password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-4 py-2.5 pr-11 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" aria-label="Mostrar ou ocultar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-red transition p-1">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Confirmar Senha</label>
+                        <div class="relative">
+                            <input type="password" id="reg-confirm" required minlength="6" placeholder="Repita a senha" class="w-full px-4 py-2.5 pr-11 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                            <button type="button" onclick="togglePasswordVisibility('reg-confirm', this)" aria-label="Mostrar ou ocultar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-red transition p-1">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-red text-white font-semibold text-sm hover:bg-brand-vibrant transition shadow-md">
+                        Criar Minha Conta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: CUSTOMER ACCOUNT (PROFILE, ORDERS, WISHLIST)
+    ====================================================================== -->
+    <div id="account-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeAccountModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-brand-cream w-full max-w-3xl rounded-3xl shadow-2xl p-6 sm:p-8 animate-fade-in">
+                <div class="flex items-center justify-between pb-4 border-b border-brand-soft">
+                    <div>
+                        <h3 id="account-modal-title" class="font-editorial text-2xl font-bold text-brand-dark">Minha Conta</h3>
+                        <p id="account-modal-email" class="text-xs text-gray-500"></p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="handleLogout()" class="px-3.5 py-2 rounded-xl bg-brand-soft text-brand-red text-xs font-bold hover:bg-brand-red hover:text-white transition">Sair</button>
+                        <button onclick="closeAccountModal()" class="p-2 rounded-full bg-white text-brand-dark">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-navigation -->
+                <div class="flex gap-2 my-5 border-b border-brand-soft pb-3">
+                    <button onclick="switchAccountSection('orders')" id="acc-tab-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-red text-white">Meus Pedidos</button>
+                    <button onclick="switchAccountSection('wishlist')" id="acc-tab-wishlist" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark">Favoritos</button>
+                </div>
+
+                <div id="account-section-orders" class="space-y-3 max-h-[55vh] overflow-y-auto">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div id="account-section-wishlist" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[55vh] overflow-y-auto">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: CUSTOMER SUPPORT (FAQ, CONTACT, EXCHANGE)
+    ====================================================================== -->
+    <div id="support-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeSupportModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-brand-cream w-full max-w-2xl rounded-3xl shadow-2xl p-6 sm:p-8 animate-fade-in">
+                <div class="flex items-center justify-between pb-4 border-b border-brand-soft">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red">Central de Ajuda</span>
+                        <h3 class="font-editorial text-2xl font-bold text-brand-dark">Atendimento Estilo Jovem</h3>
+                    </div>
+                    <button onclick="closeSupportModal()" class="p-2 rounded-full bg-brand-soft text-brand-dark">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap gap-2 my-4">
+                    <button onclick="switchSupportTab('faq')" id="sup-btn-faq" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-red text-white">Perguntas Frequentes</button>
+                    <button onclick="switchSupportTab('contato')" id="sup-btn-contato" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark">Fale Conosco</button>
+                    <button onclick="switchSupportTab('troca')" id="sup-btn-troca" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark">Trocas e Devoluções</button>
+                </div>
+
+                <!-- FAQ Tab -->
+                <div id="support-tab-faq" class="space-y-3 text-sm">
+                    <div class="bg-white p-4 rounded-2xl border border-brand-soft">
+                        <p class="font-bold text-brand-dark">Qual o prazo de entrega?</p>
+                        <p class="text-xs text-gray-600 mt-1">Realizamos entregas para todo o Estado de São Paulo em até 4 dias após a confirmação da compra.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-brand-soft">
+                        <p class="font-bold text-brand-dark">Como funciona a primeira troca grátis?</p>
+                        <p class="text-xs text-gray-600 mt-1">Você tem até 7 dias corridos após o recebimento para solicitar troca de tamanho ou modelo sem custo adicional.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-brand-soft">
+                        <p class="font-bold text-brand-dark">Quais são as formas de pagamento?</p>
+                        <p class="text-xs text-gray-600 mt-1">Aceitamos PIX (com 10% de desconto), Cartão de Crédito em até 6x sem juros e Cartão de Débito.</p>
+                    </div>
+                </div>
+
+                <!-- Contact / Exchange Form -->
+                <form id="support-form" onsubmit="submitSupportTicket(event)" class="hidden space-y-4">
+                    <input type="hidden" id="support-type" value="Dúvida / Atendimento">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Seu Nome</label>
+                        <input type="text" id="sup-name" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Seu E-mail ou WhatsApp</label>
+                        <input type="text" id="sup-contact" required placeholder="(11) 99999-9999 ou e-mail" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Mensagem / Número do Pedido</label>
+                        <textarea id="sup-message" rows="3" required placeholder="Como podemos te ajudar?" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-brand-red text-white font-bold text-sm hover:bg-brand-vibrant transition">
+                        Enviar Solicitação
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: ADMIN PANEL (PRODUCTS, TEXTS, ANNOUNCEMENT & CLOUD SYNC)
+    ====================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeAdminModal()" class="fixed inset-0 bg-black/70 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-brand-cream w-full max-w-5xl rounded-3xl shadow-2xl p-6 sm:p-8 animate-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-brand-soft">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red flex items-center gap-1.5">
+                            <i data-lucide="cloud" class="w-3.5 h-3.5"></i> Sincronizado com a Nuvem (Supabase)
+                        </span>
+                        <h3 class="font-editorial text-2xl font-bold text-brand-dark">Painel Administrativo</h3>
+                    </div>
+                    <button onclick="closeAdminModal()" class="p-2 rounded-full bg-brand-soft text-brand-dark">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="flex flex-wrap gap-2 my-5">
+                    <button onclick="switchAdminTab('products')" id="adm-tab-products" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-red text-white">Peças & Estoque</button>
+                    <button onclick="switchAdminTab('settings')" id="adm-tab-settings" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark">Textos, Anúncio & Contato</button>
+                    <button onclick="switchAdminTab('orders')" id="adm-tab-orders" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark">Pedidos Recebidos</button>
+                </div>
+
+                <!-- TAB 1: PRODUCTS & INVENTORY -->
+                <div id="admin-panel-products" class="space-y-6 max-h-[68vh] overflow-y-auto pr-1">
+                    <form id="admin-product-form" onsubmit="saveAdminProduct(event)" class="bg-white p-5 rounded-2xl border border-brand-soft space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 id="admin-form-title" class="text-xs font-bold uppercase tracking-wider text-brand-red">Adicionar / Editar Peça</h4>
+                            <button type="button" onclick="resetAdminProductForm()" class="text-xs text-gray-500 hover:text-brand-red underline">Limpar formulário</button>
+                        </div>
+                        <input type="hidden" id="adm-prod-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Nome da Peça *</label>
+                                <input type="text" id="adm-prod-name" required placeholder="Ex: Vestido Midi Carmim" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Categoria *</label>
+                                <select id="adm-prod-category" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                                    <option value="Vestidos">Vestidos</option>
+                                    <option value="Blusas">Blusas</option>
+                                    <option value="Calças">Calças</option>
+                                    <option value="Saias">Saias</option>
+                                    <option value="Conjuntos">Conjuntos</option>
+                                    <option value="Acessórios">Acessórios</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Estoque (Qtd) *</label>
+                                <input type="number" id="adm-prod-stock" required min="0" value="10" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Preço Atual (R$) *</label>
+                                <input type="number" step="0.01" id="adm-prod-price" required placeholder="189.90" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Preço Antigo (Opcional)</label>
+                                <input type="number" step="0.01" id="adm-prod-oldprice" placeholder="229.90" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Tamanhos (separados por vírgula)</label>
+                                <input type="text" id="adm-prod-sizes" value="P, M, G, GG" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">URL da Imagem Principal *</label>
+                                <input type="text" id="adm-prod-image" required placeholder="https://... ou envie arquivo abaixo" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                                <div class="mt-2">
+                                    <label class="block text-[10px] font-bold uppercase text-brand-red mb-1">Ou enviar foto(s) do dispositivo</label>
+                                    <input type="file" id="adm-prod-files" accept="image/*" multiple onchange="handleProductFilesUpload(this)" class="block w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-soft file:text-brand-red hover:file:bg-brand-red hover:file:text-white cursor-pointer">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Cores (separadas por vírgula)</label>
+                                <input type="text" id="adm-prod-colors" value="Vermelho Carmim, Preto" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                                <div class="mt-2">
+                                    <label class="block text-[10px] font-bold uppercase text-gray-500 mb-1">Fotos Extras (URLs, 1 por linha)</label>
+                                    <textarea id="adm-prod-extra-images" rows="2" placeholder="https://foto2.jpg&#10;https://foto3.jpg" class="w-full px-3 py-1.5 rounded-xl border border-gray-200 text-xs"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Vídeos da Peça (URLs ou arquivos .mp4/.webm)</label>
+                                <input type="text" id="adm-prod-videos" placeholder="https://.../video.mp4 (opcional)" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                                <input type="file" id="adm-prod-video-files" accept="video/*" multiple onchange="handleProductVideoFilesUpload(this)" class="mt-2 block w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-soft file:text-brand-red hover:file:bg-brand-red hover:file:text-white cursor-pointer">
+                            </div>
+                            <div id="adm-media-preview" class="flex flex-wrap items-center gap-2 p-2 rounded-xl bg-brand-cream border border-brand-soft min-h-[68px]">
+                                <span class="text-[11px] text-gray-400">Prévia de mídias adicionadas aparecerá aqui</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 mb-1">Descrição da Peça</label>
+                            <textarea id="adm-prod-desc" rows="2" placeholder="Detalhes do tecido, modelagem e caimento..." class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"></textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-4 text-xs font-semibold">
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="checkbox" id="adm-prod-featured" checked class="accent-brand-red"> Destaque na Vitrine
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="checkbox" id="adm-prod-isnew" class="accent-brand-red"> Lançamento
+                                </label>
+                            </div>
+                            <button type="submit" class="px-6 py-2.5 rounded-full bg-brand-red text-white text-xs font-bold hover:bg-brand-vibrant transition shadow-md">
+                                Salvar Peça na Nuvem
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Existing Products Table -->
+                    <div class="bg-white p-5 rounded-2xl border border-brand-soft">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-dark mb-4">Catálogo Cadastrado</h4>
+                        <div id="admin-products-list" class="divide-y divide-brand-soft">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: TEXTS, ANNOUNCEMENT & CONTACT SETTINGS -->
+                <form id="admin-panel-settings" onsubmit="saveStoreSettings(event)" class="hidden bg-white p-5 rounded-2xl border border-brand-soft space-y-4 max-h-[68vh] overflow-y-auto">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-brand-red">Personalizar Textos, Anúncio & Contatos da Loja</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 mb-1">Nome da Loja (Logo)</label>
+                            <input type="text" id="set-logo-title" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 mb-1">Subtítulo da Logo</label>
+                            <input type="text" id="set-logo-subtitle" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-500 mb-1">Barra Promocional do Topo</label>
+                        <input type="text" id="set-top-bar" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 mb-1">Título do Banner Principal</label>
+                            <input type="text" id="set-hero-title" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 mb-1">Código do Cupom Promocional</label>
+                            <input type="text" id="set-coupon-code" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm uppercase">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-500 mb-1">Subtítulo do Banner Principal</label>
+                        <textarea id="set-hero-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-brand-soft">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 mb-1">WhatsApp da Loja (com DDD)</label>
+                            <input type="text" id="set-whatsapp" placeholder="5511999999999" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 mb-1">Instagram (@ ou link)</label>
+                            <input type="text" id="set-instagram" placeholder="@estilojovem" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-500 mb-1">Texto Institucional do Rodapé</label>
+                        <textarea id="set-footer-about" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm"></textarea>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-soft/40 border border-brand-soft space-y-3">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-brand-red">Anúncio de Entrada na Loja (Popup ao Abrir o Site)</h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-brand-dark cursor-pointer mb-2">
+                                    <input type="checkbox" id="set-popup-enabled" class="accent-brand-red"> Ativar anúncio ao abrir o site
+                                </label>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Peça em Destaque no Anúncio</label>
+                                <select id="set-popup-product-id" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-500 mb-1">Frase do Anúncio</label>
+                                <textarea id="set-popup-text" rows="3" placeholder="Ex: Peça queridinha da semana com entrega em até 4 dias em SP!" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <button type="submit" class="px-6 py-3 rounded-full bg-brand-red text-white text-xs font-bold hover:bg-brand-vibrant transition shadow-md">
+                            Salvar Textos & Configurações na Nuvem
+                        </button>
+                    </div>
+                </form>
+
+                <!-- TAB 3: ORDERS RECEIVED -->
+                <div id="admin-panel-orders" class="hidden bg-white p-5 rounded-2xl border border-brand-soft space-y-3 max-h-[68vh] overflow-y-auto">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-brand-dark mb-3">Pedidos Realizados na Loja</h4>
+                    <div id="admin-orders-list" class="space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entry Announcement Modal -->
+    <div id="entry-promo-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeEntryPromoModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div id="entry-promo-content" class="relative bg-brand-cream w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden animate-fade-in">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION & SUPABASE CLOUD SYNC
+    ====================================================================== -->
+    <script>
+        // Supabase Cloud Configuration
+        const SUPABASE_REST_URL = 'https://ftyiksiwiybzhoiorrri.supabase.co/rest/v1/estilo_jovem_store';
+        const SUPABASE_ANON_KEY = 'sb_publishable_O-UUzm5q76fRrV9TFmeYug_kzAvozv7';
+
+        // Default Catalog Products
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                name: 'Vestido Midi Carmim Plissado',
+                category: 'Vestidos',
+                price: 189.90,
+                oldPrice: 239.90,
+                sizes: ['P', 'M', 'G', 'GG'],
+                colors: ['Vermelho Carmim', 'Preto'],
+                stock: 14,
+                featured: true,
+                isNew: true,
+                image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Vestido midi com caimento fluido, cintura marcada e acabamento sofisticado. Ideal para eventos e jantares especiais.'
+            },
+            {
+                id: 2,
+                name: 'Conjunto Alfaiataria Rose',
+                category: 'Conjuntos',
+                price: 249.90,
+                oldPrice: 299.90,
+                sizes: ['P', 'M', 'G'],
+                colors: ['Rosa Suave', 'Off-White'],
+                stock: 9,
+                featured: true,
+                isNew: true,
+                image: 'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Blazer estruturado com calça de corte reto em tecido de alfaiataria premium que não amassa facilmente.'
+            },
+            {
+                id: 3,
+                name: 'Blusa Cetim Laço Editorial',
+                category: 'Blusas',
+                price: 119.90,
+                oldPrice: null,
+                sizes: ['P', 'M', 'G', 'GG'],
+                colors: ['Branco Pérola', 'Vermelho Rubi'],
+                stock: 18,
+                featured: true,
+                isNew: false,
+                image: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Blusa leve com toque acetinado e gola delicada. Combina perfeitamente com saias midi e calças de cintura alta.'
+            },
+            {
+                id: 4,
+                name: 'Calça Pantalona Cintura Alta',
+                category: 'Calças',
+                price: 169.90,
+                oldPrice: 199.90,
+                sizes: ['P', 'M', 'G'],
+                colors: ['Preto Elegante', 'Bege Areia'],
+                stock: 12,
+                featured: true,
+                isNew: false,
+                image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Modelagem alongadora com pregas frontais e bolsos funcionais. Conforto e elegância do escritório ao happy hour.'
+            },
+            {
+                id: 5,
+                name: 'Saia Midi Evasê Romântica',
+                category: 'Saias',
+                price: 139.90,
+                oldPrice: null,
+                sizes: ['P', 'M', 'G'],
+                colors: ['Rosa Antigo', 'Preto'],
+                stock: 11,
+                featured: false,
+                isNew: true,
+                image: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Saia evasê com movimento leve, cós anatômico e forro interno para total segurança e conforto.'
+            },
+            {
+                id: 6,
+                name: 'Bolsa Tiracolo Estruturada',
+                category: 'Acessórios',
+                price: 149.90,
+                oldPrice: 179.90,
+                sizes: ['Único'],
+                colors: ['Caramelo', 'Preto', 'Vermelho'],
+                stock: 15,
+                featured: false,
+                isNew: true,
+                image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Bolsa compacta com ferragens douradas e alça ajustável para elevar qualquer produção.'
+            },
+            {
+                id: 7,
+                name: 'Vestido Curto Manga Bufante',
+                category: 'Vestidos',
+                price: 159.90,
+                oldPrice: null,
+                sizes: ['P', 'M', 'G'],
+                colors: ['Vermelho Vibrante', 'Branco'],
+                stock: 8,
+                featured: true,
+                isNew: true,
+                image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Visual moderno e feminino com decote coração e mangas bufantes delicadas.'
+            },
+            {
+                id: 8,
+                name: 'Cropped Estruturado Corset',
+                category: 'Blusas',
+                price: 98.90,
+                oldPrice: 129.90,
+                sizes: ['P', 'M', 'G'],
+                colors: ['Preto', 'Vermelho Carmim'],
+                stock: 20,
+                featured: false,
+                isNew: false,
+                image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80',
+                extraImages: [],
+                videos: [],
+                description: 'Modelagem corset com barbatanas suaves que valorizam a silhueta com total conforto.'
+            }
+        ];
+
+        // Default Store Settings
+        const DEFAULT_SETTINGS = {
+            logoTitle: 'Estilo Jovem',
+            logoSubtitle: 'MODA • BELEZA • PERSONALIDADE',
+            topBar: '✨ Entrega rápida para todo o Estado de SP em até 4 dias • 10% OFF no PIX com o cupom ESTILO10',
+            heroTitle: 'Seu estilo, sua personalidade.',
+            heroSubtitle: 'Vista sua melhor versão com cortes sofisticados, tecidos fluidos e detalhes marcantes pensados para mulheres autênticas.',
+            couponCode: 'ESTILO10',
+            whatsapp: '',
+            instagram: '@estilojovem',
+            footerAbout: 'Moda, beleza e personalidade em cada detalhe. Peças selecionadas para realçar a autenticidade da mulher moderna.',
+            popupEnabled: true,
+            popupProductId: 1,
+            popupText: 'Destaque especial de hoje! Garanta essa peça com entrega em até 4 dias para todo o Estado de SP.'
+        };
+
+        // App State
+        const savedSettings = JSON.parse(localStorage.getItem('ej_settings')) || {};
+        let state = {
+            products: JSON.parse(localStorage.getItem('ej_products')) || DEFAULT_PRODUCTS,
+            settings: {
+                ...DEFAULT_SETTINGS,
+                ...savedSettings,
+                popupEnabled: savedSettings.popupEnabled === false ? false : true
+            },
+            cart: JSON.parse(localStorage.getItem('ej_cart')) || [],
+            wishlist: JSON.parse(localStorage.getItem('ej_wishlist')) || [],
+            orders: JSON.parse(localStorage.getItem('ej_orders')) || [],
+            user: JSON.parse(localStorage.getItem('ej_user')) || null,
+            shippingCost: 0,
+            shippingCalculated: false,
+            discountPercent: 0,
+            specialFilter: 'todos',
+            searchQuery: ''
+        };
+
+        let uploadedProductMedia = {
+            images: [],
+            videos: []
+        };
+
+        // =========================================================================
+        // SUPABASE CLOUD SYNC HELPERS
+        // =========================================================================
+        async function loadFromCloud() {
+            try {
+                const res = await fetch(`${SUPABASE_REST_URL}?select=key,value`, {
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                });
+                if (!res.ok) return;
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0) {
+                    rows.forEach(row => {
+                        if (row.key === 'products' && Array.isArray(row.value) && row.value.length > 0) {
+                            state.products = row.value;
+                            localStorage.setItem('ej_products', JSON.stringify(state.products));
+                        }
+                        if (row.key === 'settings' && row.value) {
+                            state.settings = {
+                                ...DEFAULT_SETTINGS,
+                                ...row.value,
+                                popupEnabled: row.value.popupEnabled === false ? false : true
+                            };
+                            localStorage.setItem('ej_settings', JSON.stringify(state.settings));
+                        }
+                        if (row.key === 'orders' && Array.isArray(row.value)) {
+                            state.orders = row.value;
+                            localStorage.setItem('ej_orders', JSON.stringify(state.orders));
+                        }
+                    });
+                    applyStoreSettingsToDOM();
+                    applyAllFilters();
+                }
+            } catch (err) {
+                console.warn('Modo offline/local ativo:', err);
+            }
+        }
+
+        async function syncKeyToCloud(key, value) {
+            try {
+                await fetch(`${SUPABASE_REST_URL}?on_conflict=key`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'resolution=merge-duplicates,return=minimal'
+                    },
+                    body: JSON.stringify([{ key, value, updated_at: new Date().toISOString() }])
+                });
+            } catch (err) {
+                console.warn('Falha ao sincronizar com Supabase:', err);
+            }
+        }
+
+        // =========================================================================
+        // INITIALIZATION & RENDERING
+        // =========================================================================
+        function initApp() {
+            applyStoreSettingsToDOM();
+            applyAllFilters();
+            updateCartBadge();
+            updateWishlistBadge();
+            updateUserUI();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            setTimeout(() => {
+                openEntryPromoModalIfEnabled();
+            }, 300);
+
+            loadFromCloud().then(() => {
+                if (!document.getElementById('entry-promo-modal').classList.contains('hidden')) {
+                    openEntryPromoModalIfEnabled();
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+
+        function openEntryPromoModalIfEnabled() {
+            if (!state.settings || state.settings.popupEnabled === false) {
+                closeEntryPromoModal();
+                return;
+            }
+            const prodId = Number(state.settings.popupProductId) || (state.products[0] && state.products[0].id);
+            const prod = state.products.find(p => p.id === prodId) || state.products[0];
+            if (!prod) return;
+
+            const modal = document.getElementById('entry-promo-modal');
+            const content = document.getElementById('entry-promo-content');
+            const promoMessage = state.settings.popupText || 'Destaque especial da coleção Estilo Jovem!';
+
+            content.innerHTML = `
+                <button onclick="closeEntryPromoModal()" class="absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-white/90 text-brand-dark hover:bg-brand-red hover:text-white transition shadow-md" aria-label="Fechar anúncio">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2">
+                    <div class="aspect-square sm:aspect-auto bg-brand-soft overflow-hidden">
+                        <img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://placehold.co/600x700/F7E9E5/A31325?text=Estilo+Jovem'" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand-red text-[10px] font-bold uppercase tracking-widest">
+                                <i data-lucide="sparkles" class="w-3 h-3"></i> Destaque Estilo Jovem
+                            </span>
+                            <h3 class="font-editorial text-2xl font-bold text-brand-dark leading-snug">${prod.name}</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">${promoMessage}</p>
+                            <div class="pt-1">
+                                ${prod.oldPrice ? `<span class="text-xs text-gray-400 line-through block">${formatBRL(prod.oldPrice)}</span>` : ''}
+                                <span class="text-2xl font-bold text-brand-red">${formatBRL(prod.price)}</span>
+                                <span class="block text-[11px] text-emerald-700 font-semibold mt-0.5">ou ${formatBRL(prod.price * 0.9)} no PIX (10% OFF)</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2 pt-2">
+                            <button onclick="closeEntryPromoModal(); openProductModal(${prod.id})" class="w-full py-3.5 rounded-full bg-brand-red hover:bg-brand-vibrant text-white font-bold text-xs uppercase tracking-wider shadow-lg transition">
+                                Ver Peça & Comprar
+                            </button>
+                            <button onclick="closeEntryPromoModal()" class="w-full py-2 text-xs font-semibold text-gray-500 hover:text-brand-dark transition">
+                                Continuar explorando a vitrine
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeEntryPromoModal() {
+            const modal = document.getElementById('entry-promo-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function applyStoreSettingsToDOM() {
+            const s = state.settings;
+            const logoTitle = document.getElementById('brand-logo-title');
+            const logoSubtitle = document.getElementById('brand-logo-subtitle');
+            const topBar = document.getElementById('top-promo-bar');
+            const heroTitle = document.getElementById('hero-title');
+            const heroSubtitle = document.getElementById('hero-subtitle');
+            const promoBannerTitle = document.getElementById('promo-banner-title');
+            const promoCouponLabel = document.getElementById('promo-coupon-label');
+            const footerAbout = document.getElementById('footer-about-text');
+
+            if (logoTitle) logoTitle.textContent = s.logoTitle || 'Estilo Jovem';
+            if (logoSubtitle) logoSubtitle.textContent = s.logoSubtitle || 'MODA • BELEZA • PERSONALIDADE';
+            if (topBar) topBar.textContent = s.topBar || DEFAULT_SETTINGS.topBar;
+            if (heroTitle) heroTitle.textContent = s.heroTitle || DEFAULT_SETTINGS.heroTitle;
+            if (heroSubtitle) heroSubtitle.textContent = s.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle;
+            if (promoBannerTitle) promoBannerTitle.textContent = `Ganhe 10% de desconto na sua primeira compra com o cupom ${s.couponCode || 'ESTILO10'}`;
+            if (promoCouponLabel) promoCouponLabel.textContent = s.couponCode || 'ESTILO10';
+            if (footerAbout) footerAbout.textContent = s.footerAbout || DEFAULT_SETTINGS.footerAbout;
+        }
+
+        function formatBRL(value) {
+            return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-600' : 'bg-brand-dark';
+            toast.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 text-brand-soft shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            setTimeout(() => {
+                toast.remove();
+            }, 3400);
+        }
+
+        // =========================================================================
+        // CATALOG FILTERING & PRODUCT CARDS
+        // =========================================================================
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val.trim().toLowerCase();
+            const dSearch = document.getElementById('desktop-search');
+            const mSearch = document.getElementById('mobile-search');
+            if (dSearch && dSearch.value !== val) dSearch.value = val;
+            if (mSearch && mSearch.value !== val) mSearch.value = val;
+            applyAllFilters();
+        }
+
+        function filterByCategory(cat) {
+            document.getElementById('filter-category').value = cat;
+            document.querySelectorAll('.nav-cat-btn').forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(cat.toLowerCase()) || (cat === 'Todos' && btn.textContent.includes('Vitrine'))) {
+                    btn.classList.add('text-brand-red', 'border-b-2', 'border-brand-red');
+                } else {
+                    btn.classList.remove('text-brand-red', 'border-b-2', 'border-brand-red');
+                }
+            });
+            applyAllFilters();
+            const catalogEl = document.getElementById('catalogo');
+            if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filterSpecial(type) {
+            state.specialFilter = type;
+            document.querySelectorAll('.special-pill').forEach(pill => {
+                pill.classList.remove('bg-brand-red', 'text-white');
+                pill.classList.add('bg-brand-soft', 'text-brand-dark');
+            });
+            const activePill = document.getElementById(`pill-${type}`);
+            if (activePill) {
+                activePill.classList.remove('bg-brand-soft', 'text-brand-dark');
+                activePill.classList.add('bg-brand-red', 'text-white');
+            }
+            applyAllFilters();
+        }
+
+        function resetCatalogView() {
+            document.getElementById('filter-category').value = 'Todos';
+            document.getElementById('filter-size').value = 'Todos';
+            document.getElementById('filter-price').value = 'all';
+            document.getElementById('filter-sort').value = 'featured';
+            state.searchQuery = '';
+            const dSearch = document.getElementById('desktop-search');
+            const mSearch = document.getElementById('mobile-search');
+            if (dSearch) dSearch.value = '';
+            if (mSearch) mSearch.value = '';
+            filterSpecial('todos');
+        }
+
+        function applyAllFilters() {
+            const cat = document.getElementById('filter-category').value;
+            const size = document.getElementById('filter-size').value;
+            const priceRange = document.getElementById('filter-price').value;
+            const sort = document.getElementById('filter-sort').value;
+
+            let filtered = state.products.filter(p => {
+                if (cat !== 'Todos' && p.category !== cat) return false;
+                if (size !== 'Todos' && (!p.sizes || !p.sizes.includes(size))) return false;
+                if (state.searchQuery) {
+                    const hay = `${p.name} ${p.category} ${p.description || ''}`.toLowerCase();
+                    if (!hay.includes(state.searchQuery)) return false;
+                }
+                if (state.specialFilter === 'destaques' && !p.featured) return false;
+                if (state.specialFilter === 'novidades' && !p.isNew) return false;
+                if (state.specialFilter === 'ofertas' && (!p.oldPrice || p.oldPrice <= p.price)) return false;
+
+                if (priceRange !== 'all') {
+                    const [min, max] = priceRange.split('-').map(Number);
+                    if (p.price < min || p.price > max) return false;
+                }
+                return true;
+            });
+
+            if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (sort === 'newest') filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+
+            renderProductsGrid(filtered);
+        }
+
+        function renderProductsGrid(products) {
+            const grid = document.getElementById('products-grid');
+            const empty = document.getElementById('empty-catalog');
+
+            if (products.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = products.map(p => {
+                const isWished = state.wishlist.includes(p.id);
+                const discountPct = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+                const outOfStock = Number(p.stock) <= 0;
+
+                return `
+                    <div class="group bg-white rounded-3xl border border-brand-soft overflow-hidden shadow-xs hover:shadow-xl transition flex flex-col justify-between">
+                        <div>
+                            <div class="relative aspect-[3/4] bg-brand-soft overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                                <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x800/F7E9E5/A31325?text=Estilo+Jovem'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                
+                                <!-- Badges -->
+                                <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                                    ${discountPct > 0 ? `<span class="px-2.5 py-1 rounded-full bg-brand-vibrant text-white text-[10px] font-bold">-${discountPct}%</span>` : ''}
+                                    ${p.isNew ? `<span class="px-2.5 py-1 rounded-full bg-brand-dark text-white text-[10px] font-bold uppercase">Novo</span>` : ''}
+                                    ${outOfStock ? `<span class="px-2.5 py-1 rounded-full bg-gray-800 text-white text-[10px] font-bold uppercase">Esgotado</span>` : ''}
+                                </div>
+
+                                <!-- Wishlist Heart -->
+                                <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="absolute top-3 right-3 p-2.5 rounded-full bg-white/90 hover:bg-white shadow-sm transition ${isWished ? 'text-brand-vibrant' : 'text-gray-500'}" aria-label="Favoritar">
+                                    <i data-lucide="heart" class="w-4 h-4 ${isWished ? 'fill-current' : ''}"></i>
+                                </button>
+                            </div>
+
+                            <div class="p-4 sm:p-5 space-y-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-red">${p.category}</span>
+                                <h4 onclick="openProductModal(${p.id})" class="font-semibold text-sm sm:text-base text-brand-dark hover:text-brand-red cursor-pointer line-clamp-1 transition">${p.name}</h4>
+                                
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-base sm:text-lg font-bold text-brand-red">${formatBRL(p.price)}</span>
+                                    ${p.oldPrice ? `<span class="text-xs text-gray-400 line-through">${formatBRL(p.oldPrice)}</span>` : ''}
+                                </div>
+                                <p class="text-[11px] text-emerald-700 font-medium">${formatBRL(p.price * 0.9)} no PIX (10% OFF)</p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 sm:px-5 pb-5 pt-1 flex gap-2">
+                            <button onclick="openProductModal(${p.id})" ${outOfStock ? 'disabled' : ''} class="flex-1 py-2.5 rounded-full ${outOfStock ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-brand-red hover:bg-brand-vibrant text-white'} text-xs font-bold transition shadow-xs">
+                                ${outOfStock ? 'Indisponível' : 'Escolher Tamanho'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // =========================================================================
+        // PRODUCT DETAIL MODAL (GALLERY WITH PHOTOS & VIDEOS)
+        // =========================================================================
+        function openProductModal(productId) {
+            const p = state.products.find(item => item.id === productId);
+            if (!p) return;
+
+            const mediaItems = [
+                { type: 'image', url: p.image },
+                ...(Array.isArray(p.extraImages) ? p.extraImages.filter(Boolean).map(url => ({ type: 'image', url })) : []),
+                ...(Array.isArray(p.videos) ? p.videos.filter(Boolean).map(url => ({ type: 'video', url })) : [])
+            ];
+
+            const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['P', 'M', 'G'];
+            const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : ['Padrão'];
+
+            const container = document.getElementById('product-modal-content');
+            container.innerHTML = `
+                <div class="bg-brand-soft/40 p-4 sm:p-6 flex flex-col justify-between gap-3">
+                    <div id="modal-main-media" class="aspect-[3/4] rounded-2xl overflow-hidden bg-white shadow-sm flex items-center justify-center">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x800/F7E9E5/A31325?text=Estilo+Jovem'" class="w-full h-full object-cover">
+                    </div>
+                    ${mediaItems.length > 1 ? `
+                        <div class="flex gap-2 overflow-x-auto no-scrollbar pt-1">
+                            ${mediaItems.map((m, idx) => `
+                                <button type="button" onclick="switchProductModalMedia('${m.type}', '${m.url.replace(/'/g, "\\'")}')" class="w-16 h-20 rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-brand-red' : 'border-white'} shrink-0 bg-white relative">
+                                    ${m.type === 'video'
+                                        ? `<div class="w-full h-full bg-brand-dark text-white flex flex-col items-center justify-center text-[10px] font-bold"><i data-lucide="play-circle" class="w-5 h-5 mb-0.5"></i>Vídeo</div>`
+                                        : `<img src="${m.url}" class="w-full h-full object-cover">`
+                                    }
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-red">${p.category}</span>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-brand-dark">${p.name}</h3>
+                        
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-2xl font-bold text-brand-red">${formatBRL(p.price)}</span>
+                            ${p.oldPrice ? `<span class="text-sm text-gray-400 line-through">${formatBRL(p.oldPrice)}</span>` : ''}
+                        </div>
+                        <p class="text-xs text-emerald-700 font-semibold">
+                            ${formatBRL(p.price * 0.9)} à vista no PIX (10% OFF) ou em até 6x de ${formatBRL(p.price / 6)} sem juros
+                        </p>
+
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed pt-2">
+                            ${p.description || 'Peça exclusiva Estilo Jovem com modelagem impecável e acabamento sofisticado.'}
+                        </p>
+
+                        <!-- Size Selector -->
+                        <div class="pt-2">
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Selecione o Tamanho:</label>
+                            <div class="flex flex-wrap gap-2" id="modal-size-options">
+                                ${sizes.map((s, i) => `
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="selected-size" value="${s}" ${i === 0 ? 'checked' : ''} class="peer sr-only">
+                                        <span class="inline-flex items-center justify-center min-w-[42px] px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold peer-checked:bg-brand-red peer-checked:text-white peer-checked:border-brand-red transition">${s}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Color Selector -->
+                        <div class="pt-1">
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Cor:</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${colors.map((c, i) => `
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="selected-color" value="${c}" ${i === 0 ? 'checked' : ''} class="peer sr-only">
+                                        <span class="inline-block px-3.5 py-1.5 rounded-xl border border-gray-300 text-xs font-semibold peer-checked:bg-brand-soft peer-checked:border-brand-red peer-checked:text-brand-red transition">${c}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-500 pt-1">
+                            Disponibilidade: <strong class="text-brand-dark">${p.stock > 0 ? `${p.stock} unidades em estoque` : 'Esgotado'}</strong>
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t border-brand-soft">
+                        <button onclick="addSelectedProductToCart(${p.id}, false)" ${p.stock <= 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-full bg-brand-red hover:bg-brand-vibrant text-white font-bold text-sm shadow-md transition">
+                            Adicionar à Sacola
+                        </button>
+                        <button onclick="addSelectedProductToCart(${p.id}, true)" ${p.stock <= 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-bold text-sm transition">
+                            Comprar Agora
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('product-modal').classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function switchProductModalMedia(type, url) {
+            const box = document.getElementById('modal-main-media');
+            if (!box) return;
+            if (type === 'video') {
+                box.innerHTML = `<video src="${url}" controls autoplay class="w-full h-full object-cover rounded-2xl"></video>`;
+            } else {
+                box.innerHTML = `<img src="${url}" class="w-full h-full object-cover">`;
+            }
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // WISHLIST & CART LOGIC
+        // =========================================================================
+        function toggleWishlist(productId) {
+            const idx = state.wishlist.indexOf(productId);
+            if (idx > -1) {
+                state.wishlist.splice(idx, 1);
+                showToast('Removido dos favoritos');
+            } else {
+                state.wishlist.push(productId);
+                showToast('Salvo nos seus favoritos!');
+            }
+            localStorage.setItem('ej_wishlist', JSON.stringify(state.wishlist));
+            updateWishlistBadge();
+            applyAllFilters();
+        }
+
+        function updateWishlistBadge() {
+            const badge = document.getElementById('wishlist-badge');
+            if (!badge) return;
+            if (state.wishlist.length > 0) {
+                badge.textContent = state.wishlist.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function addSelectedProductToCart(productId, goCheckout = false) {
+            const p = state.products.find(item => item.id === productId);
+            if (!p || p.stock <= 0) return;
+
+            const sizeInput = document.querySelector('input[name="selected-size"]:checked');
+            const colorInput = document.querySelector('input[name="selected-color"]:checked');
+            const size = sizeInput ? sizeInput.value : (p.sizes?.[0] || 'M');
+            const color = colorInput ? colorInput.value : (p.colors?.[0] || 'Padrão');
+
+            const existing = state.cart.find(item => item.id === p.id && item.size === size && item.color === color);
+            if (existing) {
+                if (existing.qty < p.stock) {
+                    existing.qty += 1;
+                } else {
+                    showToast('Quantidade máxima em estoque atingida', 'error');
+                    return;
+                }
+            } else {
+                state.cart.push({
+                    id: p.id,
+                    name: p.name,
+                    price: p.price,
+                    image: p.image,
+                    size,
+                    color,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            closeProductModal();
+            if (goCheckout) {
+                openCheckoutModal();
+            } else {
+                openCartDrawer();
+                showToast('Peça adicionada à sacola!');
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('ej_cart', JSON.stringify(state.cart));
+            updateCartBadge();
+            renderCartDrawer();
+        }
+
+        function updateCartBadge() {
+            const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            if (badge) badge.textContent = totalQty;
+        }
+
+        function openCartDrawer() {
+            renderCartDrawer();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function updateCartItemQty(index, delta) {
+            const item = state.cart[index];
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+            saveCart();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            saveCart();
+        }
+
+        function calculateCartShipping() {
+            const cep = document.getElementById('cart-cep').value.replace(/\D/g, '');
+            const resEl = document.getElementById('shipping-result');
+            if (cep.length < 8) {
+                showToast('Digite um CEP válido de 8 dígitos em SP', 'error');
+                return;
+            }
+            state.shippingCost = cep.startsWith('0') ? 14.90 : 19.90;
+            state.shippingCalculated = true;
+            resEl.textContent = `✓ Entrega Expressa SP (até 4 dias): ${formatBRL(state.shippingCost)}`;
+            resEl.classList.remove('hidden');
+            renderCartDrawer();
+        }
+
+        function applyCartCoupon() {
+            const input = document.getElementById('cart-coupon').value.trim().toUpperCase();
+            const validCode = (state.settings.couponCode || 'ESTILO10').toUpperCase();
+            if (input === validCode || input === 'ESTILO10') {
+                state.discountPercent = 10;
+                showToast(`Cupom ${input} aplicado! 10% de desconto.`);
+                renderCartDrawer();
+            } else {
+                showToast('Cupom inválido ou expirado', 'error');
+            }
+        }
+
+        function copyCouponCode() {
+            const code = state.settings.couponCode || 'ESTILO10';
+            navigator.clipboard?.writeText(code);
+            showToast(`Cupom ${code} copiado!`);
+        }
+
+        function getCartTotals() {
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discount = subtotal * (state.discountPercent / 100);
+            const shipping = state.shippingCalculated ? state.shippingCost : 0;
+            const total = Math.max(0, subtotal - discount + shipping);
+            return { subtotal, discount, shipping, total };
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="w-14 h-14 rounded-full bg-brand-soft text-brand-red flex items-center justify-center mx-auto">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-editorial text-lg font-bold text-brand-dark">Sua sacola está vazia</p>
+                        <p class="text-xs text-gray-500">Explore nossa vitrine e escolha seus looks favoritos.</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = state.cart.map((item, idx) => `
+                <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-brand-soft">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-24 rounded-xl object-cover shrink-0 bg-brand-soft">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between gap-2">
+                                <h4 class="text-xs font-bold text-brand-dark line-clamp-1">${item.name}</h4>
+                                <button onclick="removeCartItem(${idx})" class="text-gray-400 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Tam: <strong>${item.size}</strong> • Cor: ${item.color}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex items-center border border-gray-200 rounded-lg">
+                                <button onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-xs font-bold hover:bg-brand-soft">-</button>
+                                <span class="px-2.5 text-xs font-semibold">${item.qty}</span>
+                                <button onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-xs font-bold hover:bg-brand-soft">+</button>
+                            </div>
+                            <span class="text-xs font-bold text-brand-red">${formatBRL(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const { subtotal, discount, shipping, total } = getCartTotals();
+            document.getElementById('cart-subtotal').textContent = formatBRL(subtotal);
+            document.getElementById('cart-shipping-val').textContent = state.shippingCalculated ? formatBRL(shipping) : 'A calcular';
+
+            const discRow = document.getElementById('cart-discount-row');
+            if (discount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('cart-discount-val').textContent = `- ${formatBRL(discount)}`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+            document.getElementById('cart-total').textContent = formatBRL(total);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // =========================================================================
+        // CHECKOUT & ORDER CONFIRMATION
+        // =========================================================================
+        function openCheckoutModal() {
+            if (state.cart.length === 0) {
+                showToast('Adicione pelo menos uma peça à sacola', 'error');
+                return;
+            }
+            closeCartDrawer();
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('checkout-success').classList.add('hidden');
+
+            if (state.user) {
+                document.getElementById('chk-name').value = state.user.name || '';
+                document.getElementById('chk-email').value = state.user.email || '';
+            }
+            const cartCep = document.getElementById('cart-cep').value;
+            if (cartCep) document.getElementById('chk-cep').value = cartCep;
+
+            togglePaymentFields();
+            updateCheckoutFinalTotal();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function togglePaymentFields() {
+            const method = document.querySelector('input[name="payment-method"]:checked')?.value || 'pix';
+            const pixInfo = document.getElementById('pix-payment-info');
+            const cardFields = document.getElementById('card-payment-fields');
+            const installmentsWrap = document.getElementById('card-installments-wrapper');
+
+            if (method === 'pix') {
+                pixInfo.classList.remove('hidden');
+                cardFields.classList.add('hidden');
+            } else {
+                pixInfo.classList.add('hidden');
+                cardFields.classList.remove('hidden');
+                if (method === 'credit') {
+                    installmentsWrap.classList.remove('hidden');
+                } else {
+                    installmentsWrap.classList.add('hidden');
+                }
+            }
+            updateCheckoutFinalTotal();
+        }
+
+        function updateCheckoutFinalTotal() {
+            const method = document.querySelector('input[name="payment-method"]:checked')?.value || 'pix';
+            let { total } = getCartTotals();
+            if (method === 'pix') {
+                total = total * 0.9; // 10% OFF adicional no PIX
+            }
+            document.getElementById('checkout-final-total').textContent = formatBRL(total);
+        }
+
+        async function confirmOrder(e) {
+            e.preventDefault();
+            const method = document.querySelector('input[name="payment-method"]:checked')?.value || 'pix';
+            let { total } = getCartTotals();
+            if (method === 'pix') total = total * 0.9;
+
+            const orderNumber = 'EJ-' + Math.floor(1000 + Math.random() * 9000);
+            const newOrder = {
+                id: orderNumber,
+                date: new Date().toLocaleDateString('pt-BR'),
+                customerName: document.getElementById('chk-name').value.trim(),
+                customerEmail: document.getElementById('chk-email').value.trim(),
+                customerPhone: document.getElementById('chk-phone').value.trim(),
+                address: `${document.getElementById('chk-street').value}, ${document.getElementById('chk-number').value} - ${document.getElementById('chk-neighborhood').value}, ${document.getElementById('chk-city').value}/SP (CEP ${document.getElementById('chk-cep').value})`,
+                paymentMethod: method === 'pix' ? 'PIX' : (method === 'credit' ? 'Cartão de Crédito' : 'Cartão de Débito'),
+                total,
+                status: 'Confirmado • Preparando envio (até 4 dias)',
+                items: [...state.cart]
+            };
+
+            // Deduct stock
+            state.cart.forEach(cItem => {
+                const prod = state.products.find(p => p.id === cItem.id);
+                if (prod) prod.stock = Math.max(0, Number(prod.stock) - cItem.qty);
+            });
+
+            state.orders.unshift(newOrder);
+            state.cart = [];
+            localStorage.setItem('ej_orders', JSON.stringify(state.orders));
+            localStorage.setItem('ej_products', JSON.stringify(state.products));
+            saveCart();
+            applyAllFilters();
+
+            syncKeyToCloud('orders', state.orders);
+            syncKeyToCloud('products', state.products);
+
+            document.getElementById('checkout-form').classList.add('hidden');
+            document.getElementById('checkout-success').classList.remove('hidden');
+            document.getElementById('order-number-badge').textContent = `Pedido #${orderNumber}`;
+
+            const pixBox = document.getElementById('confirmed-pix-box');
+            if (method === 'pix') {
+                pixBox.classList.remove('hidden');
+            } else {
+                pixBox.classList.add('hidden');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function copyConfirmedPixKey() {
+            const code = document.getElementById('confirmed-pix-key').textContent.trim();
+            navigator.clipboard?.writeText(code);
+            showToast('Código PIX Copia e Cola copiado!');
+        }
+
+        // =========================================================================
+        // AUTHENTICATION & PASSWORD VISIBILITY TOGGLE
+        // =========================================================================
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function handleAccountClick() {
+            if (state.user) {
+                openAccountModal('orders');
+            } else {
+                openAuthModal();
+            }
+        }
+
+        function openAuthModal() {
+            switchAuthTab('login');
+            document.getElementById('auth-modal').classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const btnLogin = document.getElementById('tab-login-btn');
+            const btnReg = document.getElementById('tab-register-btn');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                btnLogin.className = 'py-2 rounded-xl text-xs font-bold bg-white text-brand-red shadow-xs transition';
+                btnReg.className = 'py-2 rounded-xl text-xs font-bold text-gray-600 transition';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                btnReg.className = 'py-2 rounded-xl text-xs font-bold bg-white text-brand-red shadow-xs transition';
+                btnLogin.className = 'py-2 rounded-xl text-xs font-bold text-gray-600 transition';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+
+            if (email === 'admin@estilojovem.com' && pass === 'admin123') {
+                state.user = { name: 'Administradora', email, isAdmin: true };
+            } else {
+                const namePart = email.split('@')[0];
+                const formattedName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+                state.user = { name: formattedName, email, isAdmin: false };
+            }
+
+            localStorage.setItem('ej_user', JSON.stringify(state.user));
+            updateUserUI();
+            closeAuthModal();
+            showToast(`Bem-vinda, ${state.user.name}!`);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const pass = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+
+            if (pass !== confirm) {
+                showToast('As senhas não coincidem', 'error');
+                return;
+            }
+
+            state.user = { name, email, isAdmin: email === 'admin@estilojovem.com' };
+            localStorage.setItem('ej_user', JSON.stringify(state.user));
+            updateUserUI();
+            closeAuthModal();
+            showToast('Conta criada com sucesso!');
+        }
+
+        function handleLogout() {
+            state.user = null;
+            localStorage.removeItem('ej_user');
+            updateUserUI();
+            closeAccountModal();
+            showToast('Você saiu da sua conta');
+        }
+
+        function updateUserUI() {
+            const greeting = document.getElementById('user-greeting');
+            const adminBtn = document.getElementById('admin-nav-btn');
+            if (state.user) {
+                greeting.textContent = state.user.name.split(' ')[0];
+                if (state.user.isAdmin) {
+                    adminBtn.classList.remove('hidden');
+                    adminBtn.classList.add('flex');
+                } else {
+                    adminBtn.classList.add('hidden');
+                    adminBtn.classList.remove('flex');
+                }
+            } else {
+                greeting.textContent = 'Entrar';
+                adminBtn.classList.add('hidden');
+                adminBtn.classList.remove('flex');
+            }
+        }
+
+        // =========================================================================
+        // CUSTOMER ACCOUNT MODAL (ORDERS & WISHLIST)
+        // =========================================================================
+        function openAccountModal(section = 'orders') {
+            if (!state.user && section === 'orders') {
+                openAuthModal();
+                return;
+            }
+            document.getElementById('account-modal-title').textContent = state.user ? `Olá, ${state.user.name}` : 'Seus Favoritos';
+            document.getElementById('account-modal-email').textContent = state.user ? state.user.email : 'Peças salvas neste dispositivo';
+            switchAccountSection(section);
+            document.getElementById('account-modal').classList.remove('hidden');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('account-modal').classList.add('hidden');
+        }
+
+        function switchAccountSection(sec) {
+            const ordersSec = document.getElementById('account-section-orders');
+            const wishSec = document.getElementById('account-section-wishlist');
+            const btnOrders = document.getElementById('acc-tab-orders');
+            const btnWish = document.getElementById('acc-tab-wishlist');
+
+            if (sec === 'orders') {
+                ordersSec.classList.remove('hidden');
+                wishSec.classList.add('hidden');
+                btnOrders.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-red text-white';
+                btnWish.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark';
+
+                const userOrders = state.user?.isAdmin
+                    ? state.orders
+                    : state.orders.filter(o => !state.user || o.customerEmail === state.user.email);
+
+                if (userOrders.length === 0) {
+                    ordersSec.innerHTML = `<p class="text-sm text-gray-500 py-8 text-center">Você ainda não realizou nenhum pedido.</p>`;
+                } else {
+                    ordersSec.innerHTML = userOrders.map(o => `
+                        <div class="bg-white p-4 rounded-2xl border border-brand-soft space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-brand-red">Pedido #${o.id} • ${o.date}</span>
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${o.status}</span>
+                            </div>
+                            <p class="text-xs text-gray-600">${o.items.map(i => `${i.qty}x ${i.name} (${i.size})`).join(', ')}</p>
+                            <p class="text-xs font-bold text-brand-dark">Total: ${formatBRL(o.total)} • ${o.paymentMethod}</p>
+                        </div>
+                    `).join('');
+                }
+            } else {
+                ordersSec.classList.add('hidden');
+                wishSec.classList.remove('hidden');
+                btnWish.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-red text-white';
+                btnOrders.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark';
+
+                const wishedProds = state.products.filter(p => state.wishlist.includes(p.id));
+                if (wishedProds.length === 0) {
+                    wishSec.innerHTML = `<p class="text-sm text-gray-500 py-8 text-center col-span-2">Nenhuma peça favoritada ainda.</p>`;
+                } else {
+                    wishSec.innerHTML = wishedProds.map(p => `
+                        <div class="bg-white p-3 rounded-2xl border border-brand-soft flex items-center gap-3">
+                            <img src="${p.image}" class="w-16 h-20 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <p class="text-xs font-bold text-brand-dark">${p.name}</p>
+                                <p class="text-xs font-semibold text-brand-red mt-0.5">${formatBRL(p.price)}</p>
+                                <button onclick="closeAccountModal(); openProductModal(${p.id})" class="mt-2 text-[11px] font-bold underline text-brand-dark hover:text-brand-red">Ver peça</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        // =========================================================================
+        // CUSTOMER SUPPORT MODAL
+        // =========================================================================
+        function openSupportModal(tab = 'faq') {
+            switchSupportTab(tab);
+            document.getElementById('support-modal').classList.remove('hidden');
+        }
+
+        function closeSupportModal() {
+            document.getElementById('support-modal').classList.add('hidden');
+        }
+
+        function switchSupportTab(tab) {
+            const faqEl = document.getElementById('support-tab-faq');
+            const formEl = document.getElementById('support-form');
+            ['faq', 'contato', 'troca'].forEach(t => {
+                const btn = document.getElementById(`sup-btn-${t}`);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-red text-white'
+                        : 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark';
+                }
+            });
+
+            if (tab === 'faq') {
+                faqEl.classList.remove('hidden');
+                formEl.classList.add('hidden');
+            } else {
+                faqEl.classList.add('hidden');
+                formEl.classList.remove('hidden');
+                document.getElementById('support-type').value = tab === 'troca' ? 'Solicitação de Troca/Devolução' : 'Atendimento';
+            }
+        }
+
+        function submitSupportTicket(e) {
+            e.preventDefault();
+            showToast('Solicitação enviada! Nossa equipe responderá em breve.');
+            document.getElementById('support-form').reset();
+            closeSupportModal();
+        }
+
+        function openSocialOrToast(network) {
+            if (network === 'whatsapp' && state.settings.whatsapp) {
+                const digits = state.settings.whatsapp.replace(/\D/g, '');
+                window.open(`https://wa.me/${digits}`, '_blank');
+                return;
+            }
+            if (network === 'instagram' && state.settings.instagram) {
+                const handle = state.settings.instagram.replace('@', '').trim();
+                const url = handle.startsWith('http') ? handle : `https://instagram.com/${handle}`;
+                window.open(url, '_blank');
+                return;
+            }
+            openSupportModal('contato');
+        }
+
+        // =========================================================================
+        // ADMIN PANEL (PRODUCTS, FILE UPLOADS, VIDEOS, POPUP & SETTINGS)
+        // =========================================================================
+        function openAdminModal() {
+            if (!state.user || !state.user.isAdmin) {
+                showToast('Acesso restrito à administração', 'error');
+                return;
+            }
+            switchAdminTab('products');
+            renderAdminProductsList();
+            populateAdminSettingsForm();
+            renderAdminOrdersList();
+            document.getElementById('admin-modal').classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            ['products', 'settings', 'orders'].forEach(t => {
+                const panel = document.getElementById(`admin-panel-${t}`);
+                const btn = document.getElementById(`adm-tab-${t}`);
+                if (panel) panel.classList.toggle('hidden', t !== tab);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-red text-white'
+                        : 'px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-soft text-brand-dark';
+                }
+            });
+            if (tab === 'settings') populateAdminSettingsForm();
+            if (tab === 'orders') renderAdminOrdersList();
+        }
+
+        function handleProductFilesUpload(input) {
+            const files = Array.from(input.files || []);
+            if (!files.length) return;
+            files.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const dataUrl = ev.target.result;
+                    if (idx === 0 && !document.getElementById('adm-prod-image').value) {
+                        document.getElementById('adm-prod-image').value = dataUrl;
+                    } else {
+                        uploadedProductMedia.images.push(dataUrl);
+                    }
+                    renderAdminMediaPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function handleProductVideoFilesUpload(input) {
+            const files = Array.from(input.files || []);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    uploadedProductMedia.videos.push(ev.target.result);
+                    renderAdminMediaPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderAdminMediaPreview() {
+            const box = document.getElementById('adm-media-preview');
+            if (!box) return;
+            const mainImg = document.getElementById('adm-prod-image').value;
+            const items = [
+                ...(mainImg ? [{ type: 'image', url: mainImg }] : []),
+                ...uploadedProductMedia.images.map(url => ({ type: 'image', url })),
+                ...uploadedProductMedia.videos.map(url => ({ type: 'video', url }))
+            ];
+            if (!items.length) {
+                box.innerHTML = `<span class="text-[11px] text-gray-400">Prévia de mídias adicionadas aparecerá aqui</span>`;
+                return;
+            }
+            box.innerHTML = items.map(m => m.type === 'video'
+                ? `<span class="px-2.5 py-1 rounded-lg bg-brand-dark text-white text-[10px] font-bold">Vídeo anexado</span>`
+                : `<img src="${m.url}" class="w-12 h-12 rounded-lg object-cover border border-brand-soft">`
+            ).join('');
+        }
+
+        function saveAdminProduct(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('adm-prod-id').value;
+            const extraUrls = document.getElementById('adm-prod-extra-images').value
+                .split('\n')
+                .map(s => s.trim())
+                .filter(Boolean);
+            const videoUrls = document.getElementById('adm-prod-videos').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const productData = {
+                id: idVal ? Number(idVal) : Date.now(),
+                name: document.getElementById('adm-prod-name').value.trim(),
+                category: document.getElementById('adm-prod-category').value,
+                stock: Number(document.getElementById('adm-prod-stock').value) || 0,
+                price: Number(document.getElementById('adm-prod-price').value) || 0,
+                oldPrice: document.getElementById('adm-prod-oldprice').value ? Number(document.getElementById('adm-prod-oldprice').value) : null,
+                sizes: document.getElementById('adm-prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean),
+                colors: document.getElementById('adm-prod-colors').value.split(',').map(s => s.trim()).filter(Boolean),
+                image: document.getElementById('adm-prod-image').value.trim(),
+                extraImages: [...extraUrls, ...uploadedProductMedia.images],
+                videos: [...videoUrls, ...uploadedProductMedia.videos],
+                description: document.getElementById('adm-prod-desc').value.trim(),
+                featured: document.getElementById('adm-prod-featured').checked,
+                isNew: document.getElementById('adm-prod-isnew').checked
+            };
+
+            if (idVal) {
+                const idx = state.products.findIndex(p => p.id === Number(idVal));
+                if (idx > -1) state.products[idx] = productData;
+            } else {
+                state.products.unshift(productData);
+            }
+
+            localStorage.setItem('ej_products', JSON.stringify(state.products));
+            syncKeyToCloud('products', state.products);
+            applyAllFilters();
+            renderAdminProductsList();
+            resetAdminProductForm();
+            showToast('Peça salva e sincronizada na nuvem!');
+        }
+
+        function editAdminProduct(id) {
+            const p = state.products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('adm-prod-id').value = p.id;
+            document.getElementById('adm-prod-name').value = p.name;
+            document.getElementById('adm-prod-category').value = p.category;
+            document.getElementById('adm-prod-stock').value = p.stock;
+            document.getElementById('adm-prod-price').value = p.price;
+            document.getElementById('adm-prod-oldprice').value = p.oldPrice || '';
+            document.getElementById('adm-prod-sizes').value = (p.sizes || []).join(', ');
+            document.getElementById('adm-prod-colors').value = (p.colors || []).join(', ');
+            document.getElementById('adm-prod-image').value = p.image;
+            document.getElementById('adm-prod-extra-images').value = (p.extraImages || []).filter(u => !u.startsWith('data:')).join('\n');
+            document.getElementById('adm-prod-videos').value = (p.videos || []).filter(u => !u.startsWith('data:')).join(', ');
+            document.getElementById('adm-prod-desc').value = p.description || '';
+            document.getElementById('adm-prod-featured').checked = !!p.featured;
+            document.getElementById('adm-prod-isnew').checked = !!p.isNew;
+
+            uploadedProductMedia = {
+                images: (p.extraImages || []).filter(u => u.startsWith('data:')),
+                videos: (p.videos || []).filter(u => u.startsWith('data:'))
+            };
+            renderAdminMediaPreview();
+            document.getElementById('admin-panel-products').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteAdminProduct(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            localStorage.setItem('ej_products', JSON.stringify(state.products));
+            syncKeyToCloud('products', state.products);
+            applyAllFilters();
+            renderAdminProductsList();
+            showToast('Peça removida do catálogo');
+        }
+
+        function resetAdminProductForm() {
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('adm-prod-id').value = '';
+            uploadedProductMedia = { images: [], videos: [] };
+            renderAdminMediaPreview();
+        }
+
+        function renderAdminProductsList() {
+            const list = document.getElementById('admin-products-list');
+            if (!list) return;
+            list.innerHTML = state.products.map(p => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.image}" class="w-12 h-14 rounded-xl object-cover bg-brand-soft">
+                        <div>
+                            <p class="text-xs font-bold text-brand-dark">${p.name}</p>
+                            <p class="text-[11px] text-gray-500">${p.category} • ${formatBRL(p.price)} • Estoque: ${p.stock}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="editAdminProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-brand-soft text-brand-dark text-xs font-semibold hover:bg-brand-red hover:text-white transition">Editar</button>
+                        <button onclick="deleteAdminProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-600 hover:text-white transition">Excluir</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function populateAdminSettingsForm() {
+            const s = state.settings;
+            document.getElementById('set-logo-title').value = s.logoTitle || '';
+            document.getElementById('set-logo-subtitle').value = s.logoSubtitle || '';
+            document.getElementById('set-top-bar').value = s.topBar || '';
+            document.getElementById('set-hero-title').value = s.heroTitle || '';
+            document.getElementById('set-hero-subtitle').value = s.heroSubtitle || '';
+            document.getElementById('set-coupon-code').value = s.couponCode || '';
+            document.getElementById('set-whatsapp').value = s.whatsapp || '';
+            document.getElementById('set-instagram').value = s.instagram || '';
+            document.getElementById('set-footer-about').value = s.footerAbout || '';
+            document.getElementById('set-popup-enabled').checked = s.popupEnabled !== false;
+            document.getElementById('set-popup-text').value = s.popupText || '';
+
+            const select = document.getElementById('set-popup-product-id');
+            if (select) {
+                select.innerHTML = state.products.map(p => `<option value="${p.id}" ${Number(s.popupProductId) === p.id ? 'selected' : ''}>${p.name} (${formatBRL(p.price)})</option>`).join('');
+            }
+        }
+
+        function saveStoreSettings(e) {
+            e.preventDefault();
+            state.settings = {
+                ...state.settings,
+                logoTitle: document.getElementById('set-logo-title').value.trim(),
+                logoSubtitle: document.getElementById('set-logo-subtitle').value.trim(),
+                topBar: document.getElementById('set-top-bar').value.trim(),
+                heroTitle: document.getElementById('set-hero-title').value.trim(),
+                heroSubtitle: document.getElementById('set-hero-subtitle').value.trim(),
+                couponCode: document.getElementById('set-coupon-code').value.trim().toUpperCase(),
+                whatsapp: document.getElementById('set-whatsapp').value.trim(),
+                instagram: document.getElementById('set-instagram').value.trim(),
+                footerAbout: document.getElementById('set-footer-about').value.trim(),
+                popupEnabled: document.getElementById('set-popup-enabled').checked,
+                popupProductId: Number(document.getElementById('set-popup-product-id').value),
+                popupText: document.getElementById('set-popup-text').value.trim()
+            };
+
+            localStorage.setItem('ej_settings', JSON.stringify(state.settings));
+            syncKeyToCloud('settings', state.settings);
+            applyStoreSettingsToDOM();
+            showToast('Textos e anúncio atualizados na nuvem!');
+        }
+
+        function renderAdminOrdersList() {
+            const list = document.getElementById('admin-orders-list');
+            if (!list) return;
+            if (state.orders.length === 0) {
+                list.innerHTML = `<p class="text-xs text-gray-500 py-6 text-center">Nenhum pedido registrado ainda.</p>`;
+                return;
+            }
+            list.innerHTML = state.orders.map(o => `
+                <div class="p-4 rounded-2xl bg-brand-cream border border-brand-soft space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-brand-red">#${o.id} • ${o.customerName} (${o.date})</span>
+                        <span class="text-xs font-bold text-brand-dark">${formatBRL(o.total)} • ${o.paymentMethod}</span>
+                    </div>
+                    <p class="text-[11px] text-gray-600">Contato: ${o.customerPhone} • ${o.customerEmail}</p>
+                    <p class="text-[11px] text-gray-600">Entrega: ${o.address}</p>
+                    <p class="text-[11px] font-semibold text-brand-dark">Itens: ${o.items.map(i => `${i.qty}x ${i.name} (${i.size}/${i.color})`).join(', ')}</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
